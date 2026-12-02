@@ -128,7 +128,7 @@ async function processar(body, base) {
     sbGet('settings?select=data&key=eq.bot').catch(() => []),
     sbGet('events?select=id,data&data->>tipo=eq.livre').catch(() => []),
   ]);
-  const roteiro = (cfg[0] && cfg[0].data && cfg[0].data.prompt) || 'Você é a assistente virtual do escritório de uma advogada trabalhista. Responda curto, acolha, entenda o caso e leve a pessoa a agendar a consulta gratuita.';
+  const roteiro = (cfg[0] && cfg[0].data && cfg[0].data.prompt) || 'Você é a assistente virtual do escritório de uma advogada trabalhista. Responda curto, acolha, entenda o caso e leve a pessoa a agendar a consulta gratuita. Honorários: o padrão é 30% do valor da ação, só em caso de vitória; não fale de nenhum outro valor.';
   const hoje = ymdSP(new Date());
   const livres = livresRows.map((r) => ({ id: r.id, ...r.data })).filter((e) => e.data >= hoje)
     .sort((a, b) => (a.data + a.inicio).localeCompare(b.data + b.inicio)).slice(0, 6);

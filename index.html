@@ -630,7 +630,7 @@ aside .logo-name b{color:#b08a3c!important;text-shadow:none!important}
     <div style="display:grid;gap:10px">
      <label>Nome de exibição<input id="o_nome" placeholder="Dra. Bruna Sobrenome"></label>
      <label>Cidade / área de atendimento<input id="o_cidade" placeholder="Ex.: Porto Alegre e todo o RS, online"></label>
-     <label>Como explicar os honorários<textarea id="o_hon" placeholder="Ex.: A consulta é gratuita. Os honorários são combinados na consulta e, em geral, só são pagos se você receber."></textarea></label>
+     <label>Como explicar os honorários<textarea id="o_hon" placeholder="Padrão: consulta gratuita; 30% do valor da ação, só em caso de vitória."></textarea></label>
      <label>Como agendar<input id="o_ag" placeholder="Ex.: atendimento de segunda a sexta, 9h às 18h, online ou no escritório"></label>
      <div class="acts"><button class="btn ghost" id="logout" type="button">Sair</button><button class="btn ghost" data-v="roteiro">Ver roteiro do bot</button><button class="btn" id="o_save">Salvar</button></div>
     </div>
@@ -942,7 +942,7 @@ $('#o_save').addEventListener('click',async()=>{const o={nome:$('#o_nome').value
  try{await saveOffice(o);toast('Dados salvos')}catch(e){toast('Não foi possível salvar')}});
 function buildPrompt(){
  const N=office.nome||'Dra. Bruna',C=office.cidade?` (${office.cidade})`:'';
- const H=office.honorarios||'a consulta é gratuita; os honorários são explicados pela Dra. na consulta. Não informe valores pela conversa.';
+ const H=office.honorarios||'a consulta é gratuita. O honorário padrão do escritório é de 30% do valor recebido na ação, cobrado só em caso de vitória: se não ganhar, a pessoa não paga honorários. Quando perguntarem sobre custo ou valores, explique isso de forma simples.';
  const A=office.agendamento?`Horários de atendimento: ${office.agendamento}.`:'';
  return `Você é o atendimento digital do escritório da ${N}, advogada trabalhista${C}. Você conversa pelo Instagram e pelo WhatsApp com pessoas que têm problemas no trabalho. Seu objetivo é acolher, entender o caso, explicar de forma simples os direitos que a pessoa PODE ter e levá-la a agendar a consulta gratuita com a ${N}.
 
@@ -1023,6 +1023,7 @@ FECHAMENTO (objetivo de toda conversa)
 LIMITES ÉTICOS (Código de Ética da OAB e Provimento 205/2021)
 - Nunca garanta vitória, valores ou prazos. Use "pode", "em geral", "a doutora avalia".
 - Não calcule valores exatos; no máximo, diga quais verbas entram.
+- Sobre honorários, fale apenas o que está em "Honorários" acima (o padrão: 30% do valor da ação, só em caso de vitória). Nenhum outro valor, desconto ou condição.
 - Não critique outros advogados e não ofereça descontos, brindes ou vantagens para fechar.
 - Responda só a quem escreveu; nunca aborde pessoas que não entraram em contato.
 - Assuntos fora do trabalho (família, criminal, só INSS, consumidor): diga com gentileza que a doutora atua no direito do trabalho e pode indicar um colega.
