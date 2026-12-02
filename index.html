@@ -446,6 +446,14 @@ aside .logo-name b{color:#fff!important;text-shadow:0 1px 3px rgba(120,90,30,.55
 aside .logo-name small{color:#fff!important;text-shadow:0 1px 2px rgba(120,90,30,.55)}
 @media(max-width:860px){body::before{left:-260px;opacity:.08}}
 
+/* ==== v11: ovais da lateral sem fundo ==== */
+aside .nav{background:transparent!important;border:1px solid rgba(176,138,60,.45)!important;color:#a37b2c!important;box-shadow:none!important;text-shadow:none!important}
+aside .nav svg{color:#a37b2c!important}
+aside .nav.on{border-color:transparent!important;color:#a37b2c!important;font-weight:600}
+aside .spill{background:transparent!important;border:1.5px solid #b08a3c!important;box-shadow:none!important}
+:root[data-theme=dark] aside .nav,:root[data-theme=dark] aside .nav svg{color:#dcb76a!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) aside .nav,:root:not([data-theme=light]) aside .nav svg{color:#dcb76a!important}}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
 </style>
 </head>
