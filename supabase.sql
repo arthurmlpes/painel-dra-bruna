@@ -44,3 +44,8 @@ do $$ begin
   begin alter publication supabase_realtime add table public.settings; exception when others then null; end;
   begin alter publication supabase_realtime add table public.posts;    exception when others then null; end;
 end $$;
+
+-- 5) Permissões das tabelas para usuários logados (o RLS acima decide quem vê o quê)
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.clients, public.events, public.settings, public.posts, public.prefs to authenticated;
+grant select on public.membros to authenticated;
