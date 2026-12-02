@@ -360,6 +360,17 @@ aside{position:sticky}
 .bnav .spill{border-radius:18px}
 @media(prefers-reduced-motion:reduce){.spill{transition:none}}
 
+/* ==== v6: oval ativo branco, sem preto; seletores com borda fina aparente ==== */
+.spill{background:#fff!important;border:1px solid rgba(176,138,60,.55)!important;box-shadow:0 8px 20px -12px rgba(120,90,30,.45)!important}
+aside .nav.on,.bnav button.on{color:var(--goldtx)!important}
+aside .nav.on svg{color:var(--goldtx)!important}
+.seg{background:transparent!important;border:1px solid rgba(176,138,60,.55)!important;box-shadow:none!important}
+.seg .pill{background:transparent!important;border:1px solid rgba(176,138,60,.85);box-shadow:none}
+.seg button,.seg button.on{color:var(--goldtx)!important}
+.seg button.on{font-weight:600}
+:root[data-theme=dark] .seg button,:root[data-theme=dark] .seg button.on{color:#dcb76a!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .seg button{color:#dcb76a!important}}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
 </style>
 </head>
