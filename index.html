@@ -670,6 +670,7 @@ aside .logo-name b{color:#b08a3c!important;text-shadow:none!important}
   <label>Aguardando<select id="c_aguardando"><option value="">Ninguém</option><option value="escritorio">Nossa resposta</option><option value="cliente">Resposta do cliente</option></select></label>
   <label>Situação<select id="c_situacao"><option value="">Não informado</option><option value="trabalhando">Ainda trabalha</option><option value="saiu">Já saiu</option></select></label>
   <label>Data de saída<input id="c_saida" type="date"></label>
+  <label>Resposta automática<select id="c_ia"><option value="">Ligada (a assistente responde)</option><option value="1">Pausada (a doutora responde)</option></select></label>
  </div>
  <div class="grid2">
   <label>Idade<input id="c_idade" inputmode="numeric"></label>
@@ -751,7 +752,7 @@ const rowsTo=rows=>(rows||[]).map(r=>({...(r.data||{}),id:r.id}));
 async function loadAll(){
  const [c,e,o,pp]=await Promise.all([sb.from('clients').select('id,data'),sb.from('events').select('id,data'),sb.from('settings').select('data').eq('key','office').maybeSingle(),sb.from('posts').select('id,data')]);
  if(c.error||e.error)throw c.error||e.error;
- clients=rowsTo(c.data);events=rowsTo(e.data);posts=Object.fromEntries(rowsTo(pp.data).map(x=>[x.id,x]));office=(o.data&&o.data.data)||{};fillOffice();render();
+ clients=rowsTo(c.data);events=rowsTo(e.data);posts=Object.fromEntries(rowsTo(pp.data).map(x=>[x.id,x]));office=(o.data&&o.data.data)||{};fillOffice();render();setTimeout(syncBot,500);
  $('#syncInfo').textContent='Sincronizado';}
 async function put(col,obj){
  obj.updatedAt=Date.now();if(!obj.id)obj.id=crypto.randomUUID();
@@ -761,7 +762,8 @@ async function put(col,obj){
  return obj.id}
 async function del(col,id){const {error}=await sb.from(col).delete().eq('id',id);if(error)throw error;
  if(col==='clients')clients=clients.filter(c=>c.id!==id);else events=events.filter(e=>e.id!==id);render()}
-async function saveOffice(o){const {error}=await sb.from('settings').upsert({key:'office',data:o,updated_at:new Date().toISOString()});if(error)throw error;office=o;fillOffice();render()}
+async function saveOffice(o){const {error}=await sb.from('settings').upsert({key:'office',data:o,updated_at:new Date().toISOString()});if(error)throw error;office=o;fillOffice();render();syncBot()}
+let botSynced='';async function syncBot(){try{const p=buildPrompt();if(p===botSynced)return;const {error}=await sb.from('settings').upsert({key:'bot',data:{prompt:p,em:Date.now()},updated_at:new Date().toISOString()});if(!error)botSynced=p}catch(e){}}
 let rt=null,reloadT=null;
 function realtime(){if(rt)return;const again=()=>{clearTimeout(reloadT);reloadT=setTimeout(()=>loadAll().catch(()=>{}),300)};
  rt=sb.channel('painel').on('postgres_changes',{event:'*',schema:'public',table:'clients'},again).on('postgres_changes',{event:'*',schema:'public',table:'events'},again).on('postgres_changes',{event:'*',schema:'public',table:'settings'},again).on('postgres_changes',{event:'*',schema:'public',table:'posts'},again).subscribe()}
@@ -865,8 +867,8 @@ let editC=null,editE=null;
 $('#c_canal').innerHTML=opts(CAN);$('#c_regime').innerHTML=opts(REG);$('#c_etapa').innerHTML=opts(STAGES);
 $('#stageFilter').innerHTML=opts([['ativos','Em andamento'],['todos','Todos'],...STAGES],'ativos');
 const CF=['nome','contato','canal','regime','etapa','aguardando','situacao','saida','empresa','resumo','direitos','proximo','docs','notas','idade','cidade','funcao','tempo','salario','contrato','contratoData'];
-function openClient(c){editC=c||null;$('#dcTitle').textContent=c?c.nome:'Novo cliente';CF.forEach(f=>$('#c_'+f).value=c?(c[f]??''):({canal:'Instagram',regime:'Não informado',etapa:'novo'}[f]||''));$('#c_del').style.display=c?'':'none';$('#c_del').textContent='Excluir';$('#dClient').showModal()}
-$('#fClient').addEventListener('submit',async ev=>{ev.preventDefault();const o={...(editC||{createdAt:Date.now()})};CF.forEach(f=>o[f]=$('#c_'+f).value.trim());o.revisar=false;try{await put('clients',o);closeDlg($('#dClient'));toast('Ficha salva')}catch(e){toast('Não foi possível salvar ('+(e.code||'erro')+')')}});
+function openClient(c){editC=c||null;$('#dcTitle').textContent=c?c.nome:'Novo cliente';CF.forEach(f=>$('#c_'+f).value=c?(c[f]??''):({canal:'Instagram',regime:'Não informado',etapa:'novo'}[f]||''));$('#c_ia').value=c&&c.iaPausada?'1':'';$('#c_del').style.display=c?'':'none';$('#c_del').textContent='Excluir';$('#dClient').showModal()}
+$('#fClient').addEventListener('submit',async ev=>{ev.preventDefault();const o={...(editC||{createdAt:Date.now()})};CF.forEach(f=>o[f]=$('#c_'+f).value.trim());o.iaPausada=$('#c_ia').value==='1';if(!o.iaPausada)delete o.alerta;o.revisar=false;try{await put('clients',o);closeDlg($('#dClient'));toast('Ficha salva')}catch(e){toast('Não foi possível salvar ('+(e.code||'erro')+')')}});
 $('#c_del').addEventListener('click',async e=>{const b=e.currentTarget;if(b.textContent!=='Confirmar exclusão'){b.textContent='Confirmar exclusão';return}await del('clients',editC.id);closeDlg($('#dClient'));toast('Cliente excluído')});
 const EF=['tipo','data','inicio','fim','titulo','local','obs'];const EID={inicio:'ini'};
 function openEvent(e,date){editE=e||null;$('#deTitle').textContent=e?'Editar compromisso':'Marcar horário';
@@ -918,12 +920,12 @@ function renderFicha(){const c=clients.find(x=>x.id===fichaId);if(!c){if(locatio
  const S=[['Dados pessoais',[['Idade',c.idade],['Cidade',c.cidade],['Contato',c.contato],['Canal',c.canal]]],
   ['Trabalho',[['Vínculo',c.regime],['Empresa / órgão',c.empresa],['Função',c.funcao],['Tempo',c.tempo],['Salário',c.salario],['Situação',c.situacao==='saiu'?'Já saiu'+(c.saida?' em '+dBR(c.saida):''):c.situacao==='trabalhando'?'Ainda trabalha':''],['Prazo para ação',p===null?'':p<0?'Vencido':p+' dias']]],
   ['Caso',[['Resumo',c.resumo],['Direitos possíveis',c.direitos]]],
-  ['Contrato e andamento',[['Etapa',stageName(c.etapa)],['Contrato',c.contrato==='assinado'?'Assinado'+(c.contratoData?' em '+dBR(c.contratoData):''):c.contrato==='enviado'?'Enviado':'Sem contrato'],['Aguardando',c.aguardando==='escritorio'?'Nossa resposta':c.aguardando==='cliente'?'Resposta do cliente':''],['Próximo passo',c.proximo],['Documentos que faltam',c.docs]]]];
+  ['Contrato e andamento',[['Etapa',stageName(c.etapa)],['Contrato',c.contrato==='assinado'?'Assinado'+(c.contratoData?' em '+dBR(c.contratoData):''):c.contrato==='enviado'?'Enviado':'Sem contrato'],['Aguardando',c.aguardando==='escritorio'?'Nossa resposta':c.aguardando==='cliente'?'Resposta do cliente':''],['Próximo passo',c.proximo],['Documentos que faltam',c.docs],['Resposta automática',c.kommoLeadId?(c.iaPausada||['consulta','contrato','assinado','negociacao','judicial','encerrado'].includes(c.etapa)?'Pausada — a doutora responde':'Ligada'):'']]]];
  const evs=events.filter(e=>e.clienteId===c.id).sort((a,b)=>(a.data+a.inicio).localeCompare(b.data+b.inicio));
- $('#fBody').innerHTML=S.map(([t,rows])=>`<div class="fsec${t==='Contrato e andamento'?' ct':''}"><h3>${t}</h3><dl class="kv">${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1]||'—')}</dd>`).join('')}</dl></div>`).join('')
+ $('#fBody').innerHTML=(c.alerta?`<div class="tag r" style="display:block;white-space:normal;margin:0 0 12px">⚠ ${esc(c.alerta)}</div>`:'')+S.map(([t,rows])=>`<div class="fsec${t==='Contrato e andamento'?' ct':''}"><h3>${t}</h3><dl class="kv">${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1]||'—')}</dd>`).join('')}</dl></div>`).join('')
   +`<div class="fsec"><h3>Compromissos</h3>${evs.length?evs.map(e=>`<div class="muted" style="color:var(--ink)">${dBR(e.data)} ${esc(e.inicio)} · ${esc(e.titulo||TIPO[e.tipo])}</div>`).join(''):'<div class="muted">Nenhum compromisso.</div>'}${c.notas?`<h3 style="margin-top:12px">Anotações</h3><div style="white-space:pre-wrap;font-size:14px">${esc(c.notas)}</div>`:''}</div>`;
  const h=(c.historico||[]).slice().reverse();
- $('#fHist').innerHTML=h.length?h.map(m=>`<div class="msg${m.lado==='escritorio'?' out':''}"><small>${new Date(m.em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})} · ${m.lado==='escritorio'?'Escritório':'Cliente'}${m.origem?' · '+esc(m.origem):''}</small>${esc(m.texto)}</div>`).join(''):'<div class="muted">Nenhuma conversa registrada ainda. Quando o ManyChat estiver ligado, as mensagens entram aqui sozinhas.</div>'}
+ $('#fHist').innerHTML=h.length?h.map(m=>`<div class="msg${m.lado==='escritorio'?' out':''}"><small>${new Date(m.em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})} · ${m.lado==='escritorio'?'Escritório':'Cliente'}${m.origem?' · '+esc(m.origem):''}</small>${esc(m.texto)}</div>`).join(''):'<div class="muted">Nenhuma conversa registrada ainda. Quando a Kommo estiver ligada, as mensagens entram aqui sozinhas.</div>'}
 $('#fBack').addEventListener('click',()=>{show('clientes');scrollTo(0,0)});
 $('#fEdit').addEventListener('click',()=>openClient(clients.find(x=>x.id===fichaId)));
 $('#fAdd').addEventListener('click',async()=>{const t=$('#fNew').value.trim(),c=clients.find(x=>x.id===fichaId);if(!t||!c)return;

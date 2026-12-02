@@ -1,0 +1,7 @@
+{
+  "name": "painel-dra-bruna",
+  "private": true,
+  "dependencies": {
+    "@vercel/functions": "*"
+  }
+}

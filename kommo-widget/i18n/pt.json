@@ -1,0 +1,11 @@
+{
+  "widget": {
+    "name": "Assistente Dra. Bruna",
+    "short_description": "Responde clientes com IA e atualiza o painel do escritório",
+    "description": "Responde automaticamente as mensagens do WhatsApp e do Instagram no estilo do escritório e atualiza fichas, etapas e agenda no Painel Dra. Bruna."
+  },
+  "settings": {
+    "url_painel": "Endereço do painel (ex.: https://painel-dra-bruna.vercel.app)",
+    "assistente": "Assistente Dra. Bruna (resposta com IA)"
+  }
+}

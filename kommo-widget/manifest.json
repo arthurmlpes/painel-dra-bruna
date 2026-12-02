@@ -1,0 +1,36 @@
+{
+  "widget": {
+    "name": "widget.name",
+    "description": "widget.description",
+    "short_description": "widget.short_description",
+    "version": "1.0.0",
+    "interface_version": 2,
+    "init_once": false,
+    "locale": [
+      "pt",
+      "en"
+    ],
+    "installation": true,
+    "support": {
+      "link": "https://github.com/arthurmlpes/painel-dra-bruna"
+    }
+  },
+  "locations": [
+    "settings",
+    "salesbot_designer"
+  ],
+  "settings": {
+    "url_painel": {
+      "name": "settings.url_painel",
+      "type": "text",
+      "required": true
+    }
+  },
+  "salesbot_designer": {
+    "logo": "/images/logo_main.png",
+    "assistente": {
+      "name": "settings.assistente",
+      "settings": {}
+    }
+  }
+}
