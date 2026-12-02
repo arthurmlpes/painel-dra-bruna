@@ -21,13 +21,13 @@
    PICTURE: a agenda do dia com horários grandes e o funil em barras vermelhas.
    COLOUR and TYPE: branco washi, dourado e bege, tinta sumi. Shippori Mincho nos títulos, Onest no texto.
    LAYOUT: barra lateral | processos e funil | agenda de hoje. No celular: abas embaixo. */
-:root{color-scheme:light;
+:root{color-scheme:light dark;
 --bg:light-dark(#f3ebdd,#17130d);--panel:light-dark(rgba(255,255,255,.42),rgba(255,255,255,.035));--card:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.05));
 --soft:light-dark(rgba(168,128,58,.06),rgba(255,255,255,.06));--ink:light-dark(#221c14,#f6efe3);--mut:light-dark(#7a6c58,#b8a88f);
 --line:light-dark(rgba(150,115,55,.24),rgba(255,255,255,.12));--gold:light-dark(#9a7433,#d9b46a);--gold-s:light-dark(rgba(168,128,58,.10),rgba(217,180,106,.16));--taupe:light-dark(#d7bf93,#8a6f45);
 --taupe-s:light-dark(rgba(168,128,58,.08),rgba(255,255,255,.08));--red:light-dark(#9c4a24,#e8a06a);--green:light-dark(#3f7a4f,#8fd19e);
 --accent-ink:#fff;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1)}
-:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);background-image:linear-gradient(155deg,light-dark(#fcf8f1,#1b1712) 0%,light-dark(#f2e8d6,#221c14) 40%,light-dark(#e6d3b1,#2c2317) 75%,light-dark(#d9bf8f,#3a2d1a) 100%);background-attachment:fixed;color:var(--ink);font:15px/1.5 Onest,system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -238,6 +238,69 @@ body.authed #login{display:none}
 .linkbtn{border:0;background:none;color:var(--mut);font-size:14px;min-height:36px}.linkbtn:hover{color:var(--gold)}
 .err{color:var(--red);font-size:14px;min-height:1em}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}.shake{animation:shake .4s cubic-bezier(.36,.07,.19,.97)!important}
+/* ==== tema dourado & cinza (identidade @brunamontenegro.adv) ==== */
+:root{--bg:light-dark(#fbf6ea,#121110);--panel:light-dark(rgba(236,236,236,.6),rgba(56,56,56,.46));--card:light-dark(rgba(250,250,250,.78),rgba(82,82,82,.38));
+--soft:light-dark(rgba(0,0,0,.045),rgba(255,255,255,.07));--ink:light-dark(#1c1c1c,#f3f3f3);--mut:light-dark(#6c6c6c,#adadad);
+--line:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.22));--gold:light-dark(#a8822f,#dcb76a);--gold-s:light-dark(rgba(184,145,63,.14),rgba(220,183,106,.16));
+--taupe:light-dark(#a3a3a3,#7d7d7d);--taupe-s:light-dark(rgba(0,0,0,.06),rgba(255,255,255,.08));--red:light-dark(#1c1c1c,#f3f3f3);
+--edge:0 0 0 1px light-dark(rgba(0,0,0,.06),rgba(0,0,0,.35)),inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.14));
+--goldgrad:linear-gradient(135deg,#ecd49c,#c9a052 55%,#a9823a)}
+body{background-color:var(--bg);background-image:linear-gradient(160deg,light-dark(#ffffff,#0e0e0e) 0%,light-dark(#fdf9ef,#1a1916) 30%,light-dark(#f3e2ba,#3a301c) 66%,light-dark(#dbb570,#7a6130) 100%)!important;background-attachment:fixed}
+.card,.fsec,.row,.ev,.cell,.stat,.ig,.search,.pfstats div,.reply,pre,dialog,.fb,.pcard{border:1px solid var(--line);box-shadow:var(--edge)}
+input,select,textarea{border-color:var(--line);box-shadow:var(--edge)}
+.card,.fsec{background:var(--panel)}
+.row:hover,.ev:hover,.stat:hover{box-shadow:var(--edge),0 12px 26px -18px rgba(0,0,0,.35)}
+.btn{background:var(--ink);color:light-dark(#fff,#111)}
+.btn.gold{background:var(--goldgrad);color:#1c1608;box-shadow:var(--edge),0 8px 20px -12px rgba(169,130,58,.8)}
+.btn.ghost{background:var(--card);border:1px solid var(--line);box-shadow:var(--edge)}
+.stat.hot{background:var(--card);color:var(--ink);box-shadow:var(--edge),inset 3px 0 0 var(--gold)}
+.stat.g{box-shadow:var(--edge),inset 3px 0 0 var(--gold)}.stat.g b{color:var(--gold)}
+.fb i{background:linear-gradient(180deg,light-dark(#d6d6d6,#8f8f8f),light-dark(#9d9d9d,#5c5c5c))}
+.fb.g i{background:linear-gradient(180deg,#ecd49c,#a9823a)}
+.av{background:var(--goldgrad);color:#1c1608}.row .av{background:var(--soft);color:var(--ink)}
+.row.ct{box-shadow:var(--edge),inset 3px 0 0 var(--gold)}
+.tag{background:var(--soft);color:var(--ink)}.tag.y{background:var(--soft);color:var(--ink)}
+.tag.d{background:none;border:1px solid var(--gold);color:var(--gold)}.tag.r{color:var(--ink);border-color:var(--mut)}.dot{background:var(--gold)}
+.ev.consulta{background:var(--card);color:var(--ink);box-shadow:var(--edge),inset 3px 0 0 var(--gold)}.ev.consulta small{color:var(--mut)}
+.ev.audiencia{background:light-dark(#262626,#ececec);color:light-dark(#fff,#111)}.ev.audiencia small{color:light-dark(#ffffffb0,#111111b0)}
+.chip{background:var(--soft);color:var(--ink)}.chip.consulta{background:var(--gold-s);color:var(--ink);box-shadow:inset 2px 0 0 var(--gold)}.chip.audiencia{background:var(--ink);color:light-dark(#fff,#111)}
+.cell.sel{background:var(--gold-s);border-color:var(--gold)}.cell.today{border-color:var(--gold)}.cell.today>span{color:var(--gold)}
+.now span{background:var(--gold);color:#fff}.now:after{border-top-color:var(--gold)}
+.seg{background:var(--soft);border:1px solid var(--line)}.seg .pill{background:var(--ink)}
+.toast{background:var(--ink);color:light-dark(#fff,#111)}.toast circle{fill:#c9a052}
+.msg{background:var(--card)}.msg.out{border-left-color:var(--gold)}
+.fsec.ct{box-shadow:var(--edge),inset 3px 0 0 var(--gold)}
+/* barra lateral dourada */
+aside{background:linear-gradient(180deg,#f0dba8 0%,#d8b46a 50%,#b48c3e 100%)!important;border-right:1px solid rgba(255,255,255,.55);color:#231b0c;backdrop-filter:none;-webkit-backdrop-filter:none}
+aside .nav{width:fit-content;max-width:100%;color:rgba(35,27,12,.78);border:1px solid transparent;border-radius:999px;padding:8px 16px;min-height:40px;background:none!important;box-shadow:none!important}
+aside .nav:hover{color:#160f04;border-color:rgba(35,27,12,.25)}
+aside .nav.on{color:#160f04;border-color:rgba(35,27,12,.7)}
+aside .nav.on svg{color:#160f04}
+aside .logo-name b{color:#160f04}aside .logo-name small,aside .side-foot{color:rgba(35,27,12,.7)}
+aside .logo-name:hover small{color:#160f04}
+.sun{background:radial-gradient(circle at 35% 30%,#fffdf6,#f3e7c9);border:1px solid rgba(169,130,58,.6);box-shadow:0 6px 16px -8px rgba(110,80,20,.6)}
+.sun svg{filter:none}
+.app.collapsed aside .nav{width:48px;padding:0}
+.bnav{background:linear-gradient(180deg,#ecd49c,#c9a052)!important;border-top:1px solid rgba(255,255,255,.6)}
+.bnav button{color:rgba(35,27,12,.72)}.bnav button.on{color:#160f04;font-weight:600}
+.bnav button.on svg{color:#160f04}
+/* posts */
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pcard{background:var(--panel);border-radius:22px;padding:14px;display:grid;gap:10px;align-content:start}
+.pcard canvas{width:100%;aspect-ratio:4/5;border-radius:14px;display:block;background:#fff}
+.pcard h3{margin:0;font:700 18px "Shippori Mincho",serif}
+.pcard .meta{font-size:12.5px;color:var(--mut)}
+.pcard details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px}
+.pcard summary{cursor:pointer;font-weight:600;font-size:14px;min-height:32px;display:flex;align-items:center}
+.pcard ol{margin:6px 0;padding-left:20px;font-size:14px}
+.pcard .cap{white-space:pre-wrap;font-size:14px;margin:6px 0}
+.pacts{display:flex;gap:8px;flex-wrap:wrap}
+.thumbs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.thumbs canvas{width:64px;flex:none;border-radius:6px;cursor:pointer;border:1px solid var(--line)}
+.pgold{color:var(--gold);font-weight:600}
+@media(max-width:1180px){.posts{grid-template-columns:minmax(0,1fr)}}
+
+.search input{box-shadow:none!important;border:0!important;background:none!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -250,6 +313,7 @@ body.authed #login{display:none}
  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
  <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="#f3c74f" stroke-width="1.8"><path d="M12 4v16M7 20h10M5 7h14M5 7l-2.5 6a3 3 0 0 0 5 0zM19 7l-2.5 6a3 3 0 0 0 5 0z"/></symbol>
  <symbol id="i-scale-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v16M7 20h10M5 7h14M5 7l-2.5 6a3 3 0 0 0 5 0zM19 7l-2.5 6a3 3 0 0 0 5 0z"/></symbol>
+ <symbol id="i-post" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M4 15l4.5-4.5 4 4 2.5-2.5L20 17"/><circle cx="15.5" cy="7.5" r="1.5"/></symbol>
  <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor"/></symbol>
  <symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.2-3.8A8 8 0 1 1 8 19z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9a5 5 0 0 1-2.8-2.8l.9-1-1-2z"/></symbol>
 </svg>
@@ -276,6 +340,7 @@ body.authed #login{display:none}
  <button class="nav" data-v="painel" title="Painel"><svg><use href="#i-home"/></svg><span class="lbl">Painel</span></button>
  <button class="nav" data-v="clientes" title="Clientes"><svg><use href="#i-users"/></svg><span class="lbl">Clientes</span></button>
  <button class="nav" data-v="agenda" title="Agenda"><svg><use href="#i-cal"/></svg><span class="lbl">Agenda</span></button>
+ <button class="nav" data-v="posts" title="Posts do dia"><svg><use href="#i-post"/></svg><span class="lbl">Posts do dia</span></button>
  <button class="nav" data-v="assistente" title="Assistente"><svg><use href="#i-chat"/></svg><span class="lbl">Assistente</span></button>
  <button class="nav" data-v="roteiro" title="Roteiro do bot"><svg><use href="#i-doc"/></svg><span class="lbl">Roteiro do bot</span></button>
  <div class="side-foot" id="syncInfo">Conectando…</div>
@@ -358,6 +423,15 @@ body.authed #login{display:none}
   </div>
  </section>
 
+ <section class="view" id="v-posts">
+  <div class="card" style="margin-bottom:16px">
+   <div class="ch"><h2>Posts do dia</h2>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button class="btn ghost sm" id="pPrev" aria-label="Dia anterior">‹</button><button class="btn ghost sm" id="pToday">Hoje</button><button class="btn ghost sm" id="pNext" aria-label="Próximo dia">›</button><button class="btn gold sm" id="postGen">Gerar posts do dia</button></div></div>
+   <p class="muted" style="margin-top:-6px"><span id="postDayLbl"></span> · 3 posts com roteiro, legenda e imagem pronta (1080×1350) assinada com <span class="pgold">@brunamontenegro.adv</span>. Use “Usar foto real” para colocar uma foto de banco de imagens ou do estúdio.</p>
+  </div>
+  <div class="posts" id="postsGrid"></div>
+ </section>
+
  <section class="view" id="v-assistente">
   <div class="card" style="margin-bottom:16px">
    <div class="ch"><h2>Atualizar o painel</h2><span class="muted">prints ou Kommo</span></div>
@@ -426,6 +500,7 @@ body.authed #login{display:none}
  <button data-v="painel"><svg><use href="#i-home"/></svg>Painel</button>
  <button data-v="clientes"><svg><use href="#i-users"/></svg>Clientes</button>
  <button data-v="agenda"><svg><use href="#i-cal"/></svg>Agenda</button>
+ <button data-v="posts"><svg><use href="#i-post"/></svg>Posts</button>
  <button data-v="assistente"><svg><use href="#i-chat"/></svg>Assistente</button>
  <button data-v="perfil"><svg><use href="#i-scale-ink"/></svg>Perfil</button>
 </nav>
@@ -520,9 +595,9 @@ let sb=null;
 let me=null;
 const rowsTo=rows=>(rows||[]).map(r=>({...(r.data||{}),id:r.id}));
 async function loadAll(){
- const [c,e,o]=await Promise.all([sb.from('clients').select('id,data'),sb.from('events').select('id,data'),sb.from('settings').select('data').eq('key','office').maybeSingle()]);
+ const [c,e,o,pp]=await Promise.all([sb.from('clients').select('id,data'),sb.from('events').select('id,data'),sb.from('settings').select('data').eq('key','office').maybeSingle(),sb.from('posts').select('id,data')]);
  if(c.error||e.error)throw c.error||e.error;
- clients=rowsTo(c.data);events=rowsTo(e.data);office=(o.data&&o.data.data)||{};fillOffice();render();
+ clients=rowsTo(c.data);events=rowsTo(e.data);posts=Object.fromEntries(rowsTo(pp.data).map(x=>[x.id,x]));office=(o.data&&o.data.data)||{};fillOffice();render();
  $('#syncInfo').textContent='Sincronizado';}
 async function put(col,obj){
  obj.updatedAt=Date.now();if(!obj.id)obj.id=crypto.randomUUID();
@@ -535,7 +610,7 @@ async function del(col,id){const {error}=await sb.from(col).delete().eq('id',id)
 async function saveOffice(o){const {error}=await sb.from('settings').upsert({key:'office',data:o,updated_at:new Date().toISOString()});if(error)throw error;office=o;fillOffice();render()}
 let rt=null,reloadT=null;
 function realtime(){if(rt)return;const again=()=>{clearTimeout(reloadT);reloadT=setTimeout(()=>loadAll().catch(()=>{}),300)};
- rt=sb.channel('painel').on('postgres_changes',{event:'*',schema:'public',table:'clients'},again).on('postgres_changes',{event:'*',schema:'public',table:'events'},again).on('postgres_changes',{event:'*',schema:'public',table:'settings'},again).subscribe()}
+ rt=sb.channel('painel').on('postgres_changes',{event:'*',schema:'public',table:'clients'},again).on('postgres_changes',{event:'*',schema:'public',table:'events'},again).on('postgres_changes',{event:'*',schema:'public',table:'settings'},again).on('postgres_changes',{event:'*',schema:'public',table:'posts'},again).subscribe()}
 async function boot(){mode='db';$('#syncInfo').textContent='Carregando…';
  try{await loadAll();realtime()}catch(e){$('#syncInfo').textContent='Erro ao carregar';toast('Sem acesso aos dados. Fale com o administrador.')}}
 
@@ -553,7 +628,7 @@ AI.limits=async()=>({images:true});
 /* ---------- render ---------- */
 function render(){
  renderPerfil();
- renderStats();renderFunnel();renderPipe();renderSched();renderClients();renderMonth();renderDay();renderPrompt();fillClientSelects();if(typeof renderFicha==='function'&&fichaId)renderFicha();
+ renderStats();renderFunnel();renderPipe();renderSched();renderClients();renderMonth();renderDay();renderPrompt();fillClientSelects();renderPosts();if(typeof renderFicha==='function'&&fichaId)renderFicha();
 }
 function filtered(list){const q=$('#q').value.trim().toLowerCase();if(!q)return list;return list.filter(c=>[c.nome,c.empresa,c.resumo,c.contato,c.regime].join(' ').toLowerCase().includes(q))}
 function renderStats(){
@@ -563,15 +638,15 @@ function renderStats(){
  const fech=clients.filter(c=>['assinado','negociacao','judicial'].includes(c.etapa)).length;
  const hoje=events.filter(e=>e.data===t&&e.tipo!=='livre').length;
  $('#todayLbl').textContent=fmtDay(new Date());
- const vals=[[novos,'Novos contatos (7 dias)'],[resp,'Falta responder',resp>0],[fech,'Contratos ativos'],[hoje,'Compromissos hoje']];
+ const vals=[[novos,'Novos contatos (7 dias)'],[resp,'Falta responder',resp>0],[fech,'Contratos ativos',false,'g'],[hoje,'Compromissos hoje']];
  if(!renderStats.prev||renderStats.prev.join()!==vals.map(v=>v[0]+'/'+!!v[2]).join()){
-  const old=renderStats.prev||[];$('#stats').innerHTML=vals.map(([n,l,h],i)=>`<div class="stat${h?' hot':''}"><b class="${old[i]===undefined||String(old[i]).split('/')[0]!==String(n)?'pop':''}" style="animation-delay:${i*70}ms">${n}</b><span>${l}</span></div>`).join('');
+  const old=renderStats.prev||[];$('#stats').innerHTML=vals.map(([n,l,h,c],i)=>`<div class="stat${h?' hot':''}${c?' '+c:''}"><b class="${old[i]===undefined||String(old[i]).split('/')[0]!==String(n)?'pop':''}" style="animation-delay:${i*70}ms">${n}</b><span>${l}</span></div>`).join('');
   renderStats.prev=vals.map(v=>v[0]+'/'+!!v[2])}
 }
 function renderFunnel(){
  const cnt=ACTIVE.map(k=>clients.filter(c=>c.etapa===k).length),max=Math.max(1,...cnt);
  const first=!$('#funnel').children.length;
- if(first){$('#funnel').innerHTML=cnt.map(n=>`<div class="fb"><em>${n}</em><i style="height:0%"></i></div>`).join('')}
+ if(first){$('#funnel').innerHTML=cnt.map((n,i)=>`<div class="fb${['assinado','negociacao','judicial'].includes(ACTIVE[i])?' g':''}"><em>${n}</em><i style="height:0%"></i></div>`).join('')}
  const bars=[...$$('#funnel .fb')];requestAnimationFrame(()=>requestAnimationFrame(()=>cnt.forEach((n,i)=>{bars[i].querySelector('em').textContent=n;bars[i].querySelector('i').style.height=Math.max(4,n/max*78)+'%'})));
  $('#funnelL').innerHTML=ACTIVE.map(k=>`<span>${SHORT[k]}</span>`).join('');
 }
@@ -583,7 +658,7 @@ function rowHTML(c){
  if(c.docs)tags.push('<span class="tag">Docs pendentes</span>');
  tags.push(`<span class="tag">${esc(c.regime||'Não informado')}</span>`);
  tags.push(`<span class="tag ${['assinado','negociacao','judicial'].includes(c.etapa)?'d':'y'}">${esc(stageName(c.etapa))}</span>`);
- return `<button class="row" data-c="${esc(c.id)}"><div class="av">${esc(initials(c.nome))}</div><div><b>${esc(c.nome)}</b><small>${esc([c.canal,c.empresa,c.proximo||c.resumo].filter(Boolean).join(' · '))}</small></div><div class="tags">${tags.join('')}</div></button>`}
+ return `<button class="row${['assinado','negociacao','judicial'].includes(c.etapa)?' ct':''}" data-c="${esc(c.id)}"><div class="av">${esc(initials(c.nome))}</div><div><b>${esc(c.nome)}</b><small>${esc([c.canal,c.empresa,c.proximo||c.resumo].filter(Boolean).join(' · '))}</small></div><div class="tags">${tags.join('')}</div></button>`}
 function renderPipe(){
  let l=filtered(clients.filter(c=>ACTIVE.includes(c.etapa||'novo')));
  if(pipeF==='responder')l=l.filter(c=>c.aguardando==='escritorio');
@@ -668,7 +743,7 @@ $('#q').addEventListener('input',()=>{renderPipe();renderClients()});
 $('#stageFilter').addEventListener('change',renderClients);
 
 /* ---------- navegação ---------- */
-const VIEWS=['painel','clientes','agenda','assistente','roteiro','ficha','perfil'];
+const VIEWS=['painel','clientes','agenda','posts','assistente','roteiro','ficha','perfil'];
 let fichaId=null;
 try{if(localStorage.getItem('drabruna-side')==='1')$('.app').classList.add('collapsed')}catch(e){}
 $('#sideToggle').addEventListener('click',()=>{const c=$('.app').classList.toggle('collapsed');$('#sideToggle').setAttribute('aria-label',c?'Abrir barra lateral':'Recolher barra lateral');try{localStorage.setItem('drabruna-side',c?'1':'0')}catch(e){}});
@@ -686,7 +761,7 @@ function renderFicha(){const c=clients.find(x=>x.id===fichaId);if(!c){if(locatio
   ['Caso',[['Resumo',c.resumo],['Direitos possíveis',c.direitos]]],
   ['Contrato e andamento',[['Etapa',stageName(c.etapa)],['Contrato',c.contrato==='assinado'?'Assinado'+(c.contratoData?' em '+dBR(c.contratoData):''):c.contrato==='enviado'?'Enviado':'Sem contrato'],['Aguardando',c.aguardando==='escritorio'?'Nossa resposta':c.aguardando==='cliente'?'Resposta do cliente':''],['Próximo passo',c.proximo],['Documentos que faltam',c.docs]]]];
  const evs=events.filter(e=>e.clienteId===c.id).sort((a,b)=>(a.data+a.inicio).localeCompare(b.data+b.inicio));
- $('#fBody').innerHTML=S.map(([t,rows])=>`<div class="fsec"><h3>${t}</h3><dl class="kv">${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1]||'—')}</dd>`).join('')}</dl></div>`).join('')
+ $('#fBody').innerHTML=S.map(([t,rows])=>`<div class="fsec${t==='Contrato e andamento'?' ct':''}"><h3>${t}</h3><dl class="kv">${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1]||'—')}</dd>`).join('')}</dl></div>`).join('')
   +`<div class="fsec"><h3>Compromissos</h3>${evs.length?evs.map(e=>`<div class="muted" style="color:var(--ink)">${dBR(e.data)} ${esc(e.inicio)} · ${esc(e.titulo||TIPO[e.tipo])}</div>`).join(''):'<div class="muted">Nenhum compromisso.</div>'}${c.notas?`<h3 style="margin-top:12px">Anotações</h3><div style="white-space:pre-wrap;font-size:14px">${esc(c.notas)}</div>`:''}</div>`;
  const h=(c.historico||[]).slice().reverse();
  $('#fHist').innerHTML=h.length?h.map(m=>`<div class="msg${m.lado==='escritorio'?' out':''}"><small>${new Date(m.em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})} · ${m.lado==='escritorio'?'Escritório':'Cliente'}${m.origem?' · '+esc(m.origem):''}</small>${esc(m.texto)}</div>`).join(''):'<div class="muted">Nenhuma conversa registrada ainda. Quando o ManyChat estiver ligado, as mensagens entram aqui sozinhas.</div>'}
@@ -696,7 +771,7 @@ $('#fAdd').addEventListener('click',async()=>{const t=$('#fNew').value.trim(),c=
  const o={...c,historico:[...(c.historico||[]),{em:Date.now(),lado:'cliente',origem:'manual',texto:t}].slice(-200),aguardando:'escritorio'};
  try{await put('clients',o);$('#fNew').value='';toast('Conversa salva')}catch(e){toast('Não foi possível salvar')}});
 $('#fToAssist').addEventListener('click',()=>{$('#aClient').value=fichaId;$('#aMsg').value=$('#fNew').value;show('assistente')});
-function show(v){if(!VIEWS.includes(v))v='painel';$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));requestAnimationFrame(()=>$$('.seg').forEach(g=>typeof pillSeg==='function'&&pillSeg(g)));$$('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(location.hash!=='#'+v&&!/access_token|type=/.test(location.hash))history.replaceState(null,'','#'+v)}
+function show(v){if(!VIEWS.includes(v))v='painel';if(v==='posts'&&typeof renderPosts==='function'){postDay=ymd(new Date());setTimeout(()=>{renderPosts();if(me&&!genBusy&&![1,2,3].some(n=>posts[postDay+'-'+n]))generatePosts()},400)}$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));requestAnimationFrame(()=>$$('.seg').forEach(g=>typeof pillSeg==='function'&&pillSeg(g)));$$('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(location.hash!=='#'+v&&!/access_token|type=/.test(location.hash))history.replaceState(null,'','#'+v)}
 $$('[data-v]').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.v);scrollTo(0,0)}));
 addEventListener('hashchange',()=>{if(!/access_token|type=/.test(location.hash))show(location.hash.slice(1))});
 
@@ -908,6 +983,105 @@ async function applyPrints(){const {conversas,compromissos}=pRes,ids={};$('#pApp
   const c=clients.find(x=>x.id===cid);if(c&&e.tipo==='consulta'&&['novo','triagem'].includes(c.etapa))await put('clients',{...c,etapa:'agendado'})}
  $('#pOut').innerHTML=`<div class="empty">Pronto: ${Object.keys(ids).length} ficha(s) e ${ne} compromisso(s) atualizados. Eles aparecem com a marca “Conferir IA”.</div>`;pImgs=[];$('#pFiles').value='';$('#pCount').textContent='Nenhum print escolhido';$('#pGo').disabled=true;toast('Painel atualizado')
  }catch(e){toast('Parte não foi salva. Tente de novo.');$('#pApply').disabled=false}}
+
+/* ---------- posts do dia ---------- */
+const HANDLE='@brunamontenegro.adv',PF_T='"Shippori Mincho", Georgia, serif',PF_B='Onest, system-ui, sans-serif';
+let posts={},postDay=ymd(new Date()),genBusy=false;
+async function savePost(p){const body={...p};delete body.id;
+ const {error}=await sb.from('posts').upsert({id:p.id,data:body,updated_at:new Date().toISOString()});if(error)throw error;
+ posts[p.id]=p;renderPosts()}
+function wrap(ctx,text,maxW){const words=String(text||'').split(/\s+/),lines=[];let l='';
+ for(const w of words){const t=l?l+' '+w:w;if(ctx.measureText(t).width>maxW&&l){lines.push(l);l=w}else l=t}if(l)lines.push(l);return lines}
+const imgCache={};
+function loadImg(src){if(!src)return Promise.resolve(null);if(imgCache[src])return imgCache[src];
+ return imgCache[src]=new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=src})}
+async function drawPost(cv,p,slide){const W=1080,H=1350;cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ try{await Promise.all([document.fonts.load('700 80px "Shippori Mincho"'),document.fonts.load('500 30px Onest'),document.fonts.load('600 30px Onest')])}catch(e){}
+ const gold='#b08a3c',ink='#1d1d1d',grey='#5f5f5f';
+ const frame=()=>{x.strokeStyle='rgba(176,138,60,.75)';x.lineWidth=2;x.strokeRect(48,48,W-96,H-96)};
+ const handle=(y,c)=>{x.font='500 28px '+PF_B;x.fillStyle=c||gold;x.letterSpacing='2px';x.fillText(HANDLE,96,y);x.letterSpacing='0px'};
+ const kicker=(y,t)=>{x.font='600 24px '+PF_B;x.fillStyle=gold;x.letterSpacing='5px';x.fillText(String(t||'DIREITO DO TRABALHO').toUpperCase(),96,y);x.letterSpacing='0px'};
+ const total=(p.slides||[]).length+1;
+ if(slide>=1){ // slide interno do carrossel
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#ffffff');g.addColorStop(1,'#f7efdd');x.fillStyle=g;x.fillRect(0,0,W,H);frame();
+  x.font='700 120px '+PF_T;x.fillStyle=gold;x.fillText(String(slide+1).padStart(2,'0'),96,250);
+  x.fillStyle=gold;x.fillRect(96,290,90,3);
+  x.font='700 58px '+PF_T;x.fillStyle=ink;let y=410;for(const ln of wrap(x,p.slides[slide-1],W-200).slice(0,11)){x.fillText(ln,96,y);y+=78}
+  handle(H-96);x.font='500 26px '+PF_B;x.fillStyle=grey;x.textAlign='right';x.fillText(`${slide+1}/${total}`,W-96,H-96);x.textAlign='left';return}
+ const img=await loadImg(p.photo);
+ if(img){const k=Math.max(W/img.width,H/img.height),w=img.width*k,h=img.height*k;x.drawImage(img,(W-w)/2,(H-h)/2*0.6,w,h);
+  const g=x.createLinearGradient(0,H*0.38,0,H);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(0.42,'rgba(255,255,255,.9)');g.addColorStop(1,'rgba(255,255,255,1)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.font='700 76px '+PF_T;const lines=wrap(x,p.titulo,W-192).slice(0,4);let y=H-150-lines.length*88-(p.subtitulo?70:0);
+  kicker(y-70,p.tema);x.fillStyle=ink;for(const ln of lines){x.fillText(ln,96,y);y+=88}
+  if(p.subtitulo){x.font='400 32px '+PF_B;x.fillStyle=grey;x.fillText(wrap(x,p.subtitulo,W-192)[0],96,y+6)}
+  x.fillStyle=gold;x.fillRect(96,H-140,90,3);handle(H-90)}
+ else{const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#ffffff');g.addColorStop(0.6,'#fbf6ea');g.addColorStop(1,'#f1e2bf');x.fillStyle=g;x.fillRect(0,0,W,H);frame();
+  x.font='700 92px '+PF_T;const tl=wrap(x,p.titulo,W-192).slice(0,5);x.font='400 36px '+PF_B;const sl=p.subtitulo?wrap(x,p.subtitulo,W-192).slice(0,3):[];
+  const block=110+tl.length*104+(sl.length?20+sl.length*50:0);let y0=Math.max(230,(H-block)/2-20);
+  kicker(y0,p.tema);x.fillStyle=gold;x.fillRect(96,y0+32,90,3);
+  x.font='700 92px '+PF_T;x.fillStyle=ink;let y=y0+160;for(const ln of tl){x.fillText(ln,96,y);y+=104}
+  if(sl.length){x.font='400 36px '+PF_B;x.fillStyle=grey;y+=20;for(const ln of sl){x.fillText(ln,96,y);y+=50}}
+  handle(H-96)}
+ if(total>1){x.font='500 26px '+PF_B;x.fillStyle=grey;x.textAlign='right';x.fillText('arraste  →',W-96,H-96);x.textAlign='left'}}
+function shownDay(){const d=parse(postDay),t=ymd(new Date());return postDay===t?'Hoje, '+fmtDay(d):fmtDay(d)}
+function renderPosts(){if(!$('#postsGrid'))return;$('#postDayLbl').textContent=shownDay();
+ const list=[1,2,3].map(n=>posts[postDay+'-'+n]).filter(Boolean);
+ if(!list.length){$('#postsGrid').innerHTML=`<div class="empty" style="grid-column:1/-1">${genBusy?'Criando os posts do dia…':'Nenhum post para este dia ainda. Toque em “Gerar posts do dia”.'}</div>`;return}
+ $('#postsGrid').innerHTML=list.map(p=>`<div class="pcard" data-p="${esc(p.id)}">
+  <canvas class="pmain"></canvas>
+  ${(p.slides||[]).length?`<div class="thumbs">${[0,...p.slides.map((_,i)=>i+1)].map(i=>`<canvas data-s="${i}"></canvas>`).join('')}</div>`:''}
+  <div><div class="meta"><span class="pgold">${esc(p.formato==='carrossel'?'Carrossel':'Post único')}</span> · ${esc(p.tema||'')}</div><h3>${esc(p.titulo)}</h3></div>
+  ${(p.slides||[]).length?`<details><summary>Roteiro dos slides</summary><ol>${p.slides.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details>`:''}
+  <details><summary>Legenda</summary><p class="cap">${esc(p.legenda)}\n\n${esc((p.hashtags||[]).join(' '))}</p></details>
+  ${p.foto?`<p class="meta">Foto sugerida: ${esc(p.foto)}</p>`:''}
+  <div class="pacts"><button class="btn sm" data-act="copy">Copiar legenda</button><button class="btn gold sm" data-act="dl">Baixar imagens</button>
+  <label class="btn ghost sm" style="cursor:pointer">${p.photo?'Trocar foto':'Usar foto real'}<input type="file" accept="image/*" data-act="photo" hidden></label>${p.photo?'<button class="btn ghost sm" data-act="nophoto">Tirar foto</button>':''}</div></div>`).join('');
+ list.forEach(p=>{const card=$(`.pcard[data-p="${CSS.escape(p.id)}"]`);drawPost(card.querySelector('.pmain'),p,0);card.querySelectorAll('.thumbs canvas').forEach(c=>drawPost(c,p,+c.dataset.s))})}
+async function shrinkPhoto(file){const url=URL.createObjectURL(file);try{const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
+ const W=1080,H=1350,k=Math.max(W/img.width,H/img.height),cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');c.drawImage(img,(W-img.width*k)/2,(H-img.height*k)/2,img.width*k,img.height*k);
+ let q=.8,out=cv.toDataURL('image/jpeg',q);while(out.length>190000&&q>.35){q-=.1;out=cv.toDataURL('image/jpeg',q)}return out}finally{URL.revokeObjectURL(url)}}
+async function saveFile(blob,name){const dl=window.claude&&await claude.use('downloads').catch(()=>null);
+ if(dl){await dl.save({filename:name,data:blob});return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+document.addEventListener('click',async e=>{const b=e.target.closest('.pcard [data-act]');if(!b||b.tagName==='INPUT')return;
+ const p=posts[b.closest('.pcard').dataset.p];if(!p)return;
+ if(b.dataset.act==='copy')copyText(p.legenda+'\n\n'+(p.hashtags||[]).join(' '),b);
+ if(b.dataset.act==='nophoto'){await savePost({...p,photo:''});toast('Foto removida')}
+ if(b.dataset.act==='dl'){const n=(p.slides||[]).length+1;for(let i=0;i<n;i++){const cv=document.createElement('canvas');await drawPost(cv,p,i);
+   const blob=await new Promise(ok=>cv.toBlob(ok,'image/png'));try{await saveFile(blob,`${p.id}-${i+1}.png`)}catch(err){toast('Download cancelado');return}}toast(n>1?n+' imagens baixadas':'Imagem baixada')}});
+document.addEventListener('click',e=>{const t=e.target.closest('.thumbs canvas');if(!t)return;const p=posts[t.closest('.pcard').dataset.p];drawPost(t.closest('.pcard').querySelector('.pmain'),p,+t.dataset.s)});
+document.addEventListener('change',async e=>{const i=e.target.closest('.pcard input[data-act=photo]');if(!i||!i.files[0])return;const p=posts[i.closest('.pcard').dataset.p];
+ try{const ph=await shrinkPhoto(i.files[0]);await savePost({...p,photo:ph});toast('Foto aplicada')}catch(err){toast('Não consegui usar essa foto')}});
+const CONTEXTO=`Contexto atual verificado em 02/12/2026 (use só se for relevante, sem inventar números além destes):
+- Fim da escala 6x1: decreto de 19/11/2026 regulamenta a EC 141/2026. Em 16/12/2026 o limite cai de 44h para 42h semanais, com dois dias de descanso e sem redução de salário; o divisor do salário-hora passa a 210. Em 16/12/2027 cai para 40h (divisor 200). O STF ainda pode referendar regras de transição.
+- 13º salário: a 2ª parcela deve ser paga até 20 de dezembro.
+- Pejotização: o STF julga o Tema 1389; os processos voltaram a tramitar na 1ª instância e nos TRTs em junho de 2026.
+- Fim de ano: trabalho em feriado (Natal, Ano Novo) sem folga compensatória é pago em dobro; férias coletivas; contratos temporários de fim de ano.`;
+async function generatePosts(force){if(genBusy)return;const sample=AI;if(!sample){toast('A criação de posts não está disponível aqui.');return}
+ genBusy=true;renderPosts();$('#postGen').disabled=true;
+ const recentes=Object.values(posts).filter(p=>p.day&&p.day<postDay).sort((a,b)=>b.day.localeCompare(a.day)).slice(0,21).map(p=>p.titulo);
+ const input=`Você é social media de um escritório de advocacia trabalhista (perfil ${HANDLE}, ${office.nome||'Dra. Bruna Montenegro'}, ${office.cidade||'Rio Grande do Sul'}). Crie os 3 posts de Instagram do dia ${postDay.split('-').reverse().join('/')}.
+${CONTEXTO}
+Regras:
+- Público: trabalhadores (CLT, sem carteira, PJ, servidores). Linguagem simples, próxima e elegante. Nada de juridiquês.
+- Variedade: 1 post sobre um assunto em alta, 1 de direito que muita gente não sabe, 1 de dúvida comum ou mito x verdade. Formatos: pelo menos 2 carrosséis (4 a 6 slides internos, 1 ideia por slide, frases curtas de até 22 palavras) e no máximo 1 post único (sem slides).
+- Título da capa: forte, até 9 palavras. Subtítulo: até 14 palavras.
+- Ética da OAB (Provimento 205/2021): conteúdo informativo, sem prometer resultado, sem citar valores de honorários, sem "consulta grátis", sem sensacionalismo, sem chamar para "processar a empresa". CTA discreto na legenda, tipo "Ficou com dúvida? Me chama no direct."
+- Legenda: 4 a 8 linhas, com quebra de linha, até 2 emojis discretos. 5 a 8 hashtags relevantes em português.
+- foto: descreva uma foto REAL de banco de imagens que combine (ex.: "carteira de trabalho sobre mesa de madeira, luz natural").
+- Não repita estes temas recentes: ${JSON.stringify(recentes)}
+Responda SOMENTE com JSON: {"posts":[{"tema":"rótulo curto em 2-3 palavras","formato":"carrossel | post","titulo":"","subtitulo":"","slides":["..."],"legenda":"","hashtags":["#..."],"foto":""}]}`;
+ try{let r;try{r=await sample.json(input,{modelTier:'complex'})}catch(err){if(err&&['not_granted','rate_limited'].includes(err.code))throw err;const t=await sample(input,{modelTier:'complex'});const s=String(t.text);r=JSON.parse(s.slice(s.indexOf('{'),s.lastIndexOf('}')+1))}
+  const arr=(r.posts||[]).slice(0,3);if(!arr.length)throw 0;
+  for(const [i,q] of arr.entries()){const old=posts[postDay+'-'+(i+1)];
+   await savePost({id:postDay+'-'+(i+1),day:postDay,n:i+1,tema:String(q.tema||''),formato:q.formato==='post'?'post':'carrossel',titulo:String(q.titulo||''),subtitulo:String(q.subtitulo||''),slides:q.formato==='post'?[]:(q.slides||[]).map(String).slice(0,8),legenda:String(q.legenda||''),hashtags:(q.hashtags||[]).map(String).slice(0,10),foto:String(q.foto||''),photo:old&&old.photo||'',criadoEm:Date.now()})}
+  toast('Posts do dia prontos')
+ }catch(err){toast(err&&err.code==='rate_limited'?'Muitos pedidos. Tente em 1 minuto.':'Não consegui criar os posts agora.')}
+ genBusy=false;$('#postGen').disabled=false;renderPosts()}
+$('#postGen').addEventListener('click',()=>{const has=[1,2,3].some(n=>posts[postDay+'-'+n]);if(has&&$('#postGen').dataset.confirm!=='1'){$('#postGen').dataset.confirm='1';$('#postGen').textContent='Gerar de novo? (substitui)';setTimeout(()=>{$('#postGen').dataset.confirm='';$('#postGen').textContent='Gerar posts do dia'},4000);return}$('#postGen').dataset.confirm='';$('#postGen').textContent='Gerar posts do dia';generatePosts()});
+$('#pPrev').addEventListener('click',()=>{const d=parse(postDay);d.setDate(d.getDate()-1);postDay=ymd(d);renderPosts()});
+$('#pNext').addEventListener('click',()=>{const d=parse(postDay);d.setDate(d.getDate()+1);postDay=ymd(d);renderPosts()});
+$('#pToday').addEventListener('click',()=>{postDay=ymd(new Date());renderPosts()});
 
 /* ---------- boas-vindas (só na primeira vez) ---------- */
 async function tour(){let seen=false,ref=null;

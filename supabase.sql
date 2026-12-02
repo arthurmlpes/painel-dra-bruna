@@ -15,6 +15,7 @@ $$;
 create table if not exists public.clients  (id uuid primary key, data jsonb not null default '{}', updated_at timestamptz default now());
 create table if not exists public.events   (id uuid primary key, data jsonb not null default '{}', updated_at timestamptz default now());
 create table if not exists public.settings (key text primary key, data jsonb not null default '{}', updated_at timestamptz default now());
+create table if not exists public.posts    (id text primary key, data jsonb not null default '{}', updated_at timestamptz default now());
 create table if not exists public.prefs    (user_id uuid primary key references auth.users on delete cascade, data jsonb not null default '{}');
 
 -- 3) Segurança: só membros leem e escrevem; cada pessoa só vê as próprias preferências
@@ -22,6 +23,7 @@ alter table public.membros  enable row level security;
 alter table public.clients  enable row level security;
 alter table public.events   enable row level security;
 alter table public.settings enable row level security;
+alter table public.posts    enable row level security;
 alter table public.prefs    enable row level security;
 
 drop policy if exists membros_all on public.clients;
@@ -30,6 +32,8 @@ drop policy if exists membros_all on public.events;
 create policy membros_all on public.events   for all to authenticated using (public.is_membro()) with check (public.is_membro());
 drop policy if exists membros_all on public.settings;
 create policy membros_all on public.settings for all to authenticated using (public.is_membro()) with check (public.is_membro());
+drop policy if exists membros_all on public.posts;
+create policy membros_all on public.posts    for all to authenticated using (public.is_membro()) with check (public.is_membro());
 drop policy if exists proprio on public.prefs;
 create policy proprio on public.prefs for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
 
@@ -38,4 +42,5 @@ do $$ begin
   begin alter publication supabase_realtime add table public.clients;  exception when others then null; end;
   begin alter publication supabase_realtime add table public.events;   exception when others then null; end;
   begin alter publication supabase_realtime add table public.settings; exception when others then null; end;
+  begin alter publication supabase_realtime add table public.posts;    exception when others then null; end;
 end $$;
