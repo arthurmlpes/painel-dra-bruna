@@ -21,13 +21,13 @@
    PICTURE: a agenda do dia com horários grandes e o funil em barras vermelhas.
    COLOUR and TYPE: branco washi, dourado e bege, tinta sumi. Shippori Mincho nos títulos, Onest no texto.
    LAYOUT: barra lateral | processos e funil | agenda de hoje. No celular: abas embaixo. */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#f3ebdd,#17130d);--panel:light-dark(rgba(255,255,255,.42),rgba(255,255,255,.035));--card:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.05));
 --soft:light-dark(rgba(168,128,58,.06),rgba(255,255,255,.06));--ink:light-dark(#221c14,#f6efe3);--mut:light-dark(#7a6c58,#b8a88f);
 --line:light-dark(rgba(150,115,55,.24),rgba(255,255,255,.12));--gold:light-dark(#9a7433,#d9b46a);--gold-s:light-dark(rgba(168,128,58,.10),rgba(217,180,106,.16));--taupe:light-dark(#d7bf93,#8a6f45);
 --taupe-s:light-dark(rgba(168,128,58,.08),rgba(255,255,255,.08));--red:light-dark(#9c4a24,#e8a06a);--green:light-dark(#3f7a4f,#8fd19e);
 --accent-ink:#fff;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);background-image:linear-gradient(155deg,light-dark(#fcf8f1,#1b1712) 0%,light-dark(#f2e8d6,#221c14) 40%,light-dark(#e6d3b1,#2c2317) 75%,light-dark(#d9bf8f,#3a2d1a) 100%);background-attachment:fixed;color:var(--ink);font:15px/1.5 Onest,system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
