@@ -326,6 +326,21 @@ body{background-image:none!important;background-color:light-dark(#f6f5f2,#121212
 .bnav button.on svg{color:#b08a3c}
 @media(max-width:860px){.topnav .tp{display:none}}
 
+/* ==== v4: barra lateral de volta, sem bloco dourado; itens em ovais com degradê ==== */
+aside{display:flex!important;background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.03))!important;border-right:1px solid light-dark(rgba(0,0,0,.06),rgba(255,255,255,.08));color:var(--ink)}
+.app{grid-template-columns:240px minmax(0,1fr)!important}
+.app.collapsed{grid-template-columns:84px minmax(0,1fr)!important}
+aside .nav{width:100%;justify-content:flex-start;color:var(--ink);border:1px solid var(--line)!important;border-radius:999px;padding:8px 16px;min-height:42px;margin-bottom:4px;background:var(--elg2)!important;box-shadow:var(--edge)!important}
+aside .nav svg{color:var(--mut)}
+aside .nav:hover{transform:translateY(-1px)}
+aside .nav.on{background:linear-gradient(135deg,#f3e2b6,#d4b06a 60%,#b48c3e)!important;color:#1c1608;border-color:rgba(255,255,255,.7)!important;box-shadow:var(--edge),0 8px 18px -10px rgba(160,120,40,.7)!important}
+aside .nav.on svg{color:#1c1608}
+aside .logo-name b{color:var(--ink)}aside .logo-name small,aside .side-foot{color:var(--mut)}
+aside .logo-name:hover small{color:var(--gold)}
+.app.collapsed aside .nav{width:48px;padding:0;justify-content:center}
+.topnav{display:none!important}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)!important}aside{display:none!important}}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -371,15 +386,6 @@ body{background-image:none!important;background-color:light-dark(#f6f5f2,#121212
  <div class="side-foot" id="syncInfo">Conectando…</div>
 </aside>
 <main>
- <nav class="topnav" aria-label="Seções">
-  <button class="brand" data-v="perfil" title="Abrir perfil"><span class="sun"><svg width="18" height="18"><use href="#i-scale"/></svg></span><span><b>Dra. Bruna</b><small>Ver perfil</small></span></button>
-  <button class="tp" data-v="painel"><svg><use href="#i-home"/></svg>Painel</button>
-  <button class="tp" data-v="clientes"><svg><use href="#i-users"/></svg>Clientes</button>
-  <button class="tp" data-v="agenda"><svg><use href="#i-cal"/></svg>Agenda</button>
-  <button class="tp" data-v="posts"><svg><use href="#i-post"/></svg>Posts do dia</button>
-  <button class="tp" data-v="assistente"><svg><use href="#i-chat"/></svg>Assistente</button>
-  <button class="tp" data-v="roteiro"><svg><use href="#i-doc"/></svg>Roteiro do bot</button>
- </nav>
  <div class="top">
   <label class="search" aria-label="Buscar cliente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Buscar cliente, empresa ou assunto"></label>
   <button class="btn" id="newClient">+ Novo cliente</button>
