@@ -1155,6 +1155,7 @@ const imgCache={};
 function loadImg(src){if(!src)return Promise.resolve(null);if(imgCache[src])return imgCache[src];
  return imgCache[src]=new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=src})}
 async function drawPost(cv,p,slide){const W=1080,H=1350;cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ if(p.imgs&&p.imgs.length){const im=await loadImg(p.imgs[Math.min(slide,p.imgs.length-1)]);if(im){x.drawImage(im,0,0,W,H);return}}
  try{await Promise.all([document.fonts.load('700 80px "Shippori Mincho"'),document.fonts.load('500 30px Onest'),document.fonts.load('600 30px Onest')])}catch(e){}
  const gold='#b08a3c',ink='#1d1d1d',grey='#5f5f5f';
  const frame=()=>{x.strokeStyle='rgba(176,138,60,.75)';x.lineWidth=2;x.strokeRect(48,48,W-96,H-96)};
@@ -1194,7 +1195,7 @@ function renderPosts(){if(!$('#postsGrid'))return;$('#postDayLbl').textContent=s
   <details><summary>Legenda</summary><p class="cap">${esc(p.legenda)}\n\n${esc((p.hashtags||[]).join(' '))}</p></details>
   ${p.foto?`<p class="meta">Foto sugerida: ${esc(p.foto)}</p>`:''}
   <div class="pacts"><button class="btn sm" data-act="copy">Copiar legenda</button><button class="btn gold sm" data-act="dl">Baixar imagens</button>
-  <label class="btn ghost sm" style="cursor:pointer">${p.photo?'Trocar foto':'Usar foto real'}<input type="file" accept="image/*" data-act="photo" hidden></label>${p.photo?'<button class="btn ghost sm" data-act="nophoto">Tirar foto</button>':''}</div></div>`).join('');
+  ${p.imgs&&p.imgs.length?'':`<label class="btn ghost sm" style="cursor:pointer">${p.photo?'Trocar foto':'Usar foto real'}<input type="file" accept="image/*" data-act="photo" hidden></label>${p.photo?'<button class="btn ghost sm" data-act="nophoto">Tirar foto</button>':''}`}</div></div>`).join('');
  list.forEach(p=>{const card=$(`.pcard[data-p="${CSS.escape(p.id)}"]`);drawPost(card.querySelector('.pmain'),p,0);card.querySelectorAll('.thumbs canvas').forEach(c=>drawPost(c,p,+c.dataset.s))})}
 async function shrinkPhoto(file){const url=URL.createObjectURL(file);try{const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
  const W=1080,H=1350,k=Math.max(W/img.width,H/img.height),cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');c.drawImage(img,(W-img.width*k)/2,(H-img.height*k)/2,img.width*k,img.height*k);
