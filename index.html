@@ -301,6 +301,31 @@ aside .logo-name:hover small{color:#160f04}
 @media(max-width:1180px){.posts{grid-template-columns:minmax(0,1fr)}}
 
 .search input{box-shadow:none!important;border:0!important;background:none!important}
+/* ==== v3: sem barra lateral, fundo liso, degradê nos elementos ==== */
+aside{display:none!important}
+.app,.app.collapsed{grid-template-columns:minmax(0,1fr)!important}
+body{background-image:none!important;background-color:light-dark(#f6f5f2,#121212)!important}
+:root{--elg:linear-gradient(145deg,light-dark(#ffffff,#2c2c2c) 0%,light-dark(#faf5ea,#2b2720) 55%,light-dark(#efe0bd,#463a22) 100%);
+--elg2:linear-gradient(145deg,light-dark(#ffffff,#353535) 0%,light-dark(#f6eedc,#3a3326) 100%);
+--line:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.16));--panel:var(--elg);--card:var(--elg2)}
+.card,.fsec,.pcard{background:var(--elg)!important}
+.row,.stat,.ev,.cell,.ig,.search,.pfstats div,.reply,pre,.btn.ghost,.pcard details,input,select,textarea,.seg,.fb{background:var(--elg2)}
+.search input,.seg button{background:none}
+.ev.audiencia{background:linear-gradient(145deg,#2a2a2a,#4a3d22)!important;color:#fff}.ev.audiencia small{color:#ffffffb0}
+.stat.hot,.ev.consulta{background:var(--elg2)}
+.topnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:-4px 0 16px}
+.topnav .brand{display:flex;align-items:center;gap:10px;margin-right:6px;border:0;background:none;padding:0;text-align:left}
+.topnav .brand .sun{width:38px;height:38px}
+.topnav .brand b{display:block;font:700 17px "Shippori Mincho",serif;line-height:1.1}.topnav .brand small{color:var(--mut);font-size:12px}
+.tp{border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:40px;font-size:14px;color:var(--ink);background:var(--elg2);box-shadow:var(--edge);display:inline-flex;align-items:center;gap:8px;transition:transform .3s var(--spring),box-shadow .3s}
+.tp svg{width:16px;height:16px}
+.tp:hover{transform:translateY(-1px)}
+.tp.on{background:linear-gradient(135deg,#f3e2b6,#d4b06a 60%,#b48c3e);color:#1c1608;border-color:rgba(255,255,255,.7);box-shadow:var(--edge),0 8px 18px -10px rgba(160,120,40,.7)}
+.bnav{background:light-dark(rgba(255,255,255,.92),rgba(24,24,24,.92))!important;border-top:1px solid var(--line)}
+.bnav button{color:var(--mut)}.bnav button.on{color:var(--ink)}
+.bnav button.on svg{color:#b08a3c}
+@media(max-width:860px){.topnav .tp{display:none}}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -346,6 +371,15 @@ aside .logo-name:hover small{color:#160f04}
  <div class="side-foot" id="syncInfo">Conectando…</div>
 </aside>
 <main>
+ <nav class="topnav" aria-label="Seções">
+  <button class="brand" data-v="perfil" title="Abrir perfil"><span class="sun"><svg width="18" height="18"><use href="#i-scale"/></svg></span><span><b>Dra. Bruna</b><small>Ver perfil</small></span></button>
+  <button class="tp" data-v="painel"><svg><use href="#i-home"/></svg>Painel</button>
+  <button class="tp" data-v="clientes"><svg><use href="#i-users"/></svg>Clientes</button>
+  <button class="tp" data-v="agenda"><svg><use href="#i-cal"/></svg>Agenda</button>
+  <button class="tp" data-v="posts"><svg><use href="#i-post"/></svg>Posts do dia</button>
+  <button class="tp" data-v="assistente"><svg><use href="#i-chat"/></svg>Assistente</button>
+  <button class="tp" data-v="roteiro"><svg><use href="#i-doc"/></svg>Roteiro do bot</button>
+ </nav>
  <div class="top">
   <label class="search" aria-label="Buscar cliente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Buscar cliente, empresa ou assunto"></label>
   <button class="btn" id="newClient">+ Novo cliente</button>
