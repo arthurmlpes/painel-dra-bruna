@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Onest:wght@400;500;600;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calmo, elegante, dourado e bege — identidade do Instagram dela, muito ar, bordas finas.
    IDEA: papel washi com o sol vermelho ao fundo; fichas de vidro sobre ele.
@@ -368,8 +368,51 @@ aside .nav.on svg{color:var(--goldtx)!important}
 .seg .pill{background:transparent!important;border:1px solid rgba(176,138,60,.85);box-shadow:none}
 .seg button,.seg button.on{color:var(--goldtx)!important}
 .seg button.on{font-weight:600}
-:root[data-theme=dark] .seg button,:root[data-theme=dark] .seg button.on{color:#dcb76a!important}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .seg button{color:#dcb76a!important}}
+
+/* ==== v7: Jost (estilo Futura), títulos dourados, degradês fortes, letras brancas nos quadrados ==== */
+body,button,input,select,textarea{font-family:Jost,Onest,system-ui,sans-serif}
+.card h2,.fhead h2,.dlg h3,#monthLbl,.stat b,.pfstats b,#login h1,.pcard h3,.logo-name b,.phero h2{font-family:Jost,system-ui,sans-serif!important;font-weight:700!important;letter-spacing:-.01em}
+.card h2,.fhead h2,#monthLbl,.phero h2,.pcard h3{color:#a37b2c}
+:root{--strong:linear-gradient(135deg,#c29a4c 0%,#d9b86f 50%,#efdcae 100%);--card-g:linear-gradient(135deg,#ffffff 0%,#f4e6c3 55%,#e6c77f 100%)}
+.card,.fsec,.pcard{background:var(--card-g)!important;border:1px solid rgba(255,255,255,.45)!important;box-shadow:0 14px 34px -24px rgba(120,90,30,.55)!important}
+.card .muted,.card>.ch .muted{color:#7d6a45}
+/* quadrados internos: degradê forte, letra branca, borda fina transparente */
+.stat,.row,.ev,.ev.consulta,.cell,.ig,.fb,.pfstats div,.msg{background:var(--strong)!important;border:1px solid rgba(255,255,255,.45)!important;box-shadow:0 8px 20px -16px rgba(110,80,20,.7)!important;color:#fff!important}
+.stat *,.row b,.row small,.ev b,.ev small,.cell>span,.ig b,.ig small,.fb em,.pfstats b,.pfstats span,.msg,.msg small{color:#fff!important;text-shadow:0 1px 2px rgba(80,55,10,.35)}
+.ig svg{color:#fff}
+.stat.hot,.stat.g,.row.ct,.ev.consulta,.fsec.ct{box-shadow:0 8px 20px -16px rgba(110,80,20,.7),inset 3px 0 0 #fff!important}
+.row .av{background:rgba(255,255,255,.25)!important;color:#fff!important}
+.row .tag,.row .tag.y,.row .tag.r,.row .tag.d{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.55)}
+.row .dot{background:#fff}
+.fb i{background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.45))!important}
+.fb.g i{background:linear-gradient(180deg,#fff,#f4e6c3)!important}
+.cell.out{opacity:.55}.cell.today,.cell.sel{border:1px solid #fff!important;box-shadow:inset 0 0 0 1px #fff!important}
+.chip{background:rgba(255,255,255,.25);color:#fff}.chip.consulta{background:#fff;color:#a37b2c}.chip.audiencia{background:#1c1c1c;color:#fff}
+.ev.audiencia{background:linear-gradient(135deg,#2a2a2a,#5a4723)!important}
+/* barra lateral: ovais com letra branca; oval ativo branco com letra dourada */
+aside .nav{color:#fff!important;text-shadow:0 1px 2px rgba(110,80,20,.45)}
+aside .nav svg{color:#fff!important}
+aside .nav.on{color:#a37b2c!important;text-shadow:none}
+aside .nav.on svg{color:#a37b2c!important}
+aside .logo{flex-direction:row;justify-content:space-between;align-items:center;gap:8px;padding:6px 0 20px 4px}
+aside .logo .logo-name{order:0}aside .logo .sun{order:1}
+aside .logo-name b{font-size:23px!important;color:#a37b2c!important}
+aside .logo-name small{font-size:13.5px}
+.sun{background:none!important;border:0!important;box-shadow:none!important;width:56px;height:56px}
+.sun svg{width:40px!important;height:40px!important}
+.sun:hover{transform:rotate(-8deg) scale(1.05)}
+.app.collapsed aside .logo{justify-content:center}
+/* botão novo cliente igual aos seletores */
+#newClient{background:transparent!important;border:1px solid rgba(176,138,60,.55)!important;color:#a37b2c!important;box-shadow:none!important}
+:root[data-theme=dark] #newClient{color:#dcb76a!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #newClient{color:#dcb76a!important}}
+
+.card,.fsec,.pcard{color:#1c1c1c}
+.card .empty,.card .slot>span,.card .fl,.card .muted,.card label,.card .meta,.card p.muted,.fl{color:#7d6a45!important}
+.card .slot{border-top-color:rgba(163,123,44,.25)}
+.seg button,.seg button.on{color:#a37b2c!important}
+.card .btn.ghost,.card label.btn.ghost{background:transparent!important;border:1px solid rgba(176,138,60,.55)!important;color:#a37b2c!important;box-shadow:none!important}
+.card input,.card select,.card textarea{background:rgba(255,255,255,.75);color:#1c1c1c}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
 </style>
